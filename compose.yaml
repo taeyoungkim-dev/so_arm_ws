@@ -1,0 +1,50 @@
+services:
+  ros2_jazzy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: so_arm_jazzy:latest
+    container_name: so_arm_jazzy
+
+    # ROS 2 DDS 통신 및 프로세스 간 공유 메모리(SHM)를 호스트와 동일하게 사용
+    network_mode: host
+    ipc: host
+
+    # 컨테이너를 백그라운드에서 계속 켜두고, 여러 터미널로 접속(exec)하기 위한 설정
+    stdin_open: true
+    tty: true
+
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - ROS_DOMAIN_ID=0
+
+    volumes:
+      # [핵심] 호스트의 ~/so_arm_ws/src 폴더를 컨테이너 /ros2_ws/src에 실시간 연결
+      - ./src:/ros2_ws/src:rw
+      - ros2_build:/ros2_ws/build
+      - ros2_install:/ros2_ws/install
+      - ros2_log:/ros2_ws/log
+      # X11 GUI 창(RViz2, MuJoCo 뷰어)을 호스트 모니터에 띄우기 위한 소켓 연결
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+
+    # 나중에 SO-ARM-101 실물 USB를 꽂을 때 아래 두 줄의 주석을 해제하세요.
+    # (장치가 안 꽂힌 상태에서 주석을 풀면 컨테이너 실행 에러가 발생합니다.)
+    # devices:
+    #   - /dev/ttyACM0:/dev/ttyACM0
+
+    # 호스트 RTX 3060 GPU 할당
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  ros2_build:
+  ros2_install:
+  ros2_log:
