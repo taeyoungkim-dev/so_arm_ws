@@ -1,3 +1,5 @@
+# This goal is temporarily suspended 
+
 # SO-ARM-101 Control & Learning Roadmap
 
 ## 1. 전체 5단계 개요
