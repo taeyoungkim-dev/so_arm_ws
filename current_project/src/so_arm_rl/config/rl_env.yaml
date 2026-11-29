@@ -1,0 +1,46 @@
+# SoArmRosEnv 공통 설정 (policy 10 Hz, control 50 Hz, physics 2 ms → 주기당 물리 10스텝)
+policy_hz: 10
+control_hz: 50
+physics_steps_per_control: 10
+episode_steps: 200
+
+max_delta_m: [0.025, 0.025, 0.025]
+workspace:
+  min: [0.05, -0.30, 0.0]
+  max: [0.40, 0.30, 0.35]
+
+# teleop_ik_node와 같게: 열림=한계 중점, 닫힘=upper (URDF gripper_joint)
+# 실제 값은 ActionMapper가 URDF 한계로 덮어쓸 수 있다.
+gripper:
+  open_rad: -0.7854
+  closed_rad: 0.1735
+
+timeout_s:
+  service: 5.0
+  observation: 2.0
+
+# 성공·단계 판정 임계값
+thresholds:
+  grasp_xy: 0.03          # 말단–큐브 수평 거리 (m)
+  grasp_z: 0.04           # 말단–큐브 수직 거리 (m)
+  lift_z: 0.04            # 바닥 대비 들어 올린 높이 (m)
+  tray_margin: 0.005      # 트레이 안쪽 여유 (m)
+  on_floor_z_tol: 0.015   # 트레이 바닥 위 큐브 높이 허용 (m)
+  release_open_frac: 0.3  # 그리퍼가 열림 쪽으로 이만큼이면 released
+  still_vel: 0.05         # 정지 판정 선속도 (m/s)
+  still_dq: 0.2           # 정지 판정 관절속도 (rad/s)
+  hold_s: 0.5             # pick_place 성공 유지 시간 (s)
+  stack_hold_s: 2.0
+  ee_retract: 0.06        # 놓기 후 말단이 큐브에서 떨어진 거리 (m)
+
+reward_weights:
+  approach: 1.0
+  approach_abs: 0.5
+  lift_bonus: 1.0
+  carry: 1.0
+  place_bonus: 5.0
+  step_penalty: 0.01
+
+# 시드 분리 (scene.make_plan 이 같은 시드면 같은 배치)
+train_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+eval_seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]

@@ -1,0 +1,4 @@
+# 이 Dockerfile은 COPY를 쓰지 않으므로 빌드 컨텍스트로 보낼 필요가 없다.
+src
+*.md
+.git

@@ -1,0 +1,14 @@
+# rl_sim.launch.py가 so_arm_mujoco의 mujoco_ros2_control_plugins.yaml(비상정지)과 함께 넘기는
+# 큐브 상태 발행 플러그인 설정. 두 파일의 mujoco_plugins 하위 키가 달라 파라미터가 합쳐진다.
+#
+# 발행 메시지: mujoco_ros2_control_msgs/msg/FreeJointStateArray
+#   frame_id: 비우면 월드 좌표계, MuJoCo 바디 이름이면 그 바디 기준 (없는 이름이면 월드로 대체).
+#   base_link는 로봇 베이스 바디다.
+/**:
+  ros__parameters:
+    mujoco_plugins:
+      free_joint_state_publisher:
+        type: "mujoco_ros2_control_plugins/FreeJointStatePublisherPlugin"
+        body_names: ["cube_red", "cube_green", "cube_blue"]
+        frame_id: "base_link"
+        topic: "/rl/cube_states"

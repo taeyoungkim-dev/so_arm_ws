@@ -1,4 +1,4 @@
-# This goal is temporarily suspended 
+# This goal is temporarily paused. Please refer to current_project/current_goal.md for the current goal
 
 # SO-ARM-101 Control & Learning Roadmap
 

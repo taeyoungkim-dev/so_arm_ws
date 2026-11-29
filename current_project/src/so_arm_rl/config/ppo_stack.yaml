@@ -1,0 +1,34 @@
+task: stack
+rl_env: rl_env.yaml
+
+# 짧은 스모크 기본값. 본학습 때는 total_timesteps·n_steps·episode_steps를 늘린다.
+total_timesteps: 256
+checkpoint_every: 128
+episode_steps: 40
+device: cpu
+baseline_episodes: 1
+eval_episodes: 2
+
+ppo:
+  learning_rate: 3.0e-4
+  n_steps: 64
+  batch_size: 32
+  n_epochs: 4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  verbose: 1
+
+reward_weights:
+  approach: 1.0
+  approach_abs: 0.5
+  lift_bonus: 1.0
+  carry: 1.0
+  place_bonus: 5.0
+  step_penalty: 0.01
+
+train_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+eval_seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
